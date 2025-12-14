@@ -142,7 +142,7 @@
                 type="button"
                 class="btn btn-primary"
                 style="width: 100%"
-                onclick="createEvent()"
+                onclick="addNewEvent()"
               >
                 Create Event
               </button>
@@ -322,86 +322,94 @@
 
     <script src="js/app.js"></script>
     <script>
-      function createEvent() {
-        // Get form values
-        const title = document.getElementById("eventTitle").value;
-        const location = document.getElementById("eventLocation").value;
-        const date = document.getElementById("eventDate").value;
-        const maxParticipants = document.getElementById(
-          "eventMaxParticipants"
-        ).value;
-        const description = document.getElementById("eventDescription").value;
-        const duration = document.getElementById("eventDuration").value;
+      function addNewEvent() {
+        // Get form data
+        var title = document.getElementById("eventTitle").value.trim();
+        var location = document.getElementById("eventLocation").value.trim();
+        var date = document.getElementById("eventDate").value;
+        var maxParticipants =
+          document.getElementById("eventMaxParticipants").value || 15;
+        var description = document
+          .getElementById("eventDescription")
+          .value.trim();
+        var duration = document.getElementById("eventDuration").value || "2";
 
-        // Validate required fields (relaxed for demo)
-        if (!title || !location) {
-          alert("الرجاء ملء العنوان والموقع على الأقل!");
-          return;
+        // Simple validation
+        if (!title) {
+          alert("Please enter event title!");
+          return false;
+        }
+        if (!location) {
+          alert("Please enter location!");
+          return false;
         }
 
-        // Set default values if missing
-        const finalDate = date || new Date().toISOString().slice(0, 16);
-        const finalDescription = description || "حدث تنظيف جديد";
-        const finalDuration = duration || "2";
-
-        // Format date for display
-        const eventDate = new Date(finalDate);
-        const formattedDate = eventDate.toLocaleDateString("ar-TN", {
-          month: "long",
-          day: "numeric",
-          hour: "2-digit",
-          minute: "2-digit",
-        });
-
-        // Generate random event ID
-        const eventId = Math.floor(Math.random() * 10000);
-
-        // Create new event HTML
-        const newEventHTML = `
-          <div class="card event-card" data-event="${eventId}" style="background: #f0fff0">
-            <div class="d-flex justify-between align-center">
-              <div>
-                <h4>${title}</h4>
-                <p><strong>📍 الموقع:</strong> ${location}</p>
-                <p><strong>📅 التاريخ:</strong> ${formattedDate}</p>
-                <p><strong>👥 المشاركون:</strong> 0/${maxParticipants}</p>
-                <p><strong>⏱️ المدة:</strong> ${finalDuration} ساعة</p>
-                <p><strong>📝 الوصف:</strong> ${finalDescription}</p>
-              </div>
-              <div class="d-flex flex-direction-column gap-1">
-                <button class="btn btn-info btn-sm" onclick="editEvent(${eventId})">
-                  ✏️
-                </button>
-                <button class="btn btn-danger btn-sm" onclick="deleteEvent(${eventId})">
-                  🗑️
-                </button>
-              </div>
-            </div>
-          </div>
-        `;
-
-        // Add new event to active events list
-        const activeEventsList = document.getElementById("activeEventsList");
-        if (activeEventsList) {
-          activeEventsList.insertAdjacentHTML("afterbegin", newEventHTML);
+        // Format date or use default
+        var displayDate = "قريباً";
+        if (date) {
+          try {
+            var d = new Date(date);
+            displayDate =
+              d.toLocaleDateString("ar-TN") +
+              " " +
+              d.toLocaleTimeString("ar-TN", {
+                hour: "2-digit",
+                minute: "2-digit",
+              });
+          } catch (e) {
+            displayDate = "قريباً";
+          }
         }
 
-        // Clear the form
-        document.getElementById("newEventForm").reset();
+        // Use description or default
+        var finalDesc = description || "حدث تنظيف جديد";
 
-        // Show success message
-        alert("تم إنشاء الحدث بنجاح! ✅");
+        // Generate unique ID
+        var eventId = Date.now();
 
-        // Add marker to map if map is available
-        if (window.map) {
-          const marker = new google.maps.Marker({
-            position: {
-              lat: 36.8065 + Math.random() * 0.1,
-              lng: 10.1815 + Math.random() * 0.1,
-            },
-            map: window.map,
-            title: title,
-          });
+        // Create HTML for new event
+        var eventHTML =
+          '<div class="card event-card" data-event="' +
+          eventId +
+          '" style="background: #f0fff0; margin-bottom: 1rem; padding: 1rem; border-radius: 8px;">';
+        eventHTML += '<div class="d-flex justify-between align-center">';
+        eventHTML += "<div>";
+        eventHTML += "<h4>" + title + "</h4>";
+        eventHTML += "<p><strong>📍 الموقع:</strong> " + location + "</p>";
+        eventHTML += "<p><strong>📅 التاريخ:</strong> " + displayDate + "</p>";
+        eventHTML +=
+          "<p><strong>👥 المشاركون:</strong> 0/" + maxParticipants + "</p>";
+        eventHTML += "<p><strong>⏱️ المدة:</strong> " + duration + " ساعة</p>";
+        eventHTML += "<p><strong>📝 الوصف:</strong> " + finalDesc + "</p>";
+        eventHTML += "</div>";
+        eventHTML += '<div class="d-flex flex-direction-column gap-1">';
+        eventHTML +=
+          '<button class="btn btn-info btn-sm" onclick="editEvent(' +
+          eventId +
+          ')">✏️</button>';
+        eventHTML +=
+          '<button class="btn btn-danger btn-sm" onclick="deleteEvent(' +
+          eventId +
+          ')">🗑️</button>';
+        eventHTML += "</div>";
+        eventHTML += "</div>";
+        eventHTML += "</div>";
+
+        // Find the active events container and add the new event
+        var container = document.getElementById("activeEventsList");
+        if (container) {
+          // Add to beginning of list
+          container.insertAdjacentHTML("afterbegin", eventHTML);
+
+          // Clear the form
+          document.getElementById("newEventForm").reset();
+
+          // Show success
+          alert("تم إنشاء الحدث بنجاح! ✅");
+          return true;
+        } else {
+          alert("Error: Could not find events container!");
+          return false;
         }
       }
 

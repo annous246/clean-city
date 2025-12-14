@@ -68,6 +68,7 @@
         <div
           class="card"
           style="border-left: 4px solid #f39c12; background: #fff3cd"
+          data-request="req1"
         >
           <div class="grid grid-2" style="gap: 2rem">
             <div>
@@ -133,11 +134,11 @@
               <div class="d-flex gap-1">
                 <button
                   class="btn btn-primary"
-                  onclick="approveRequest(1, 'Garbage Pile Near Bus Terminal', 'Downtown Bus Terminal')"
+                  onclick="approveRequest('req1', 'كومة قمامة بالقرب من محطة الحافلات', 'محطة النقل بالعاصمة')"
                 >
                   ✅ Approve & Create Event
                 </button>
-                <button class="btn btn-danger" onclick="rejectRequest(1)">
+                <button class="btn btn-danger" onclick="rejectRequest('req1')">
                   ❌ Reject
                 </button>
               </div>
@@ -148,6 +149,7 @@
         <div
           class="card mt-2"
           style="border-left: 4px solid #f39c12; background: #fff3cd"
+          data-request="req2"
         >
           <div class="grid grid-2" style="gap: 2rem">
             <div>
@@ -210,11 +212,11 @@
               <div class="d-flex gap-1">
                 <button
                   class="btn btn-primary"
-                  onclick="approveRequest(2, 'Playground Cleanup', 'Riverside Community Playground')"
+                  onclick="approveRequest('req2', 'منطقة ملعب الأطفال المتسخة', 'ملعب أطفال حي النصر')"
                 >
                   ✅ Approve & Create Event
                 </button>
-                <button class="btn btn-danger" onclick="rejectRequest(2)">
+                <button class="btn btn-danger" onclick="rejectRequest('req2')">
                   ❌ Reject
                 </button>
               </div>
@@ -225,6 +227,7 @@
         <div
           class="card mt-2"
           style="border-left: 4px solid #f39c12; background: #fff3cd"
+          data-request="req3"
         >
           <div class="grid grid-2" style="gap: 2rem">
             <div>
@@ -278,11 +281,11 @@
               <div class="d-flex gap-1">
                 <button
                   class="btn btn-primary"
-                  onclick="approveRequest(3, 'Office Area Cleanup', 'Business District, 5th Avenue')"
+                  onclick="approveRequest('req3', 'محيط المباني الإدارية', 'الحي التجاري')"
                 >
                   ✅ Approve & Create Event
                 </button>
-                <button class="btn btn-danger" onclick="rejectRequest(3)">
+                <button class="btn btn-danger" onclick="rejectRequest('req3')">
                   ❌ Reject
                 </button>
               </div>
@@ -483,5 +486,88 @@
     </div>
 
     <script src="js/app.js"></script>
+    <script>
+      // Counter variables
+      var pendingCount = 3;
+      var approvedCount = 12;
+      var rejectedCount = 5;
+      var totalCount = 20;
+
+      function updateCounters(pendingChange, approvedChange, rejectedChange) {
+        pendingCount += pendingChange;
+        approvedCount += approvedChange;
+        rejectedCount += rejectedChange;
+
+        // Update button texts
+        document.getElementById("pendingTab").innerHTML =
+          "⏳ Pending (" + pendingCount + ")";
+        document.getElementById("approvedTab").innerHTML =
+          "✅ Approved (" + approvedCount + ")";
+        document.getElementById("rejectedTab").innerHTML =
+          "❌ Rejected (" + rejectedCount + ")";
+        document.getElementById("allTab").innerHTML =
+          "📋 All Requests (" + totalCount + ")";
+      }
+
+      function approveRequest(requestId, title, location) {
+        if (
+          confirm("هل أنت متأكد من الموافقة على هذا الطلب وإنشاء حدث تنظيف؟")
+        ) {
+          // Find and remove the request card
+          var requestCard = document.querySelector(
+            `[data-request="${requestId}"]`
+          );
+          if (!requestCard) {
+            // If no data-request attribute, find parent card
+            var button = event.target;
+            requestCard = button.closest(".card");
+          }
+
+          if (requestCard) {
+            // Update counters: pending -1, approved +1
+            updateCounters(-1, 1, 0);
+
+            // Add success animation
+            requestCard.style.background = "#d4edda";
+            requestCard.style.border = "2px solid #28a745";
+
+            setTimeout(function () {
+              requestCard.remove();
+            }, 1000);
+
+            alert("✅ تمت الموافقة على الطلب بنجاح! تم إنشاء حدث تنظيف جديد.");
+          }
+        }
+      }
+
+      function rejectRequest(requestId) {
+        if (confirm("هل أنت متأكد من رفض هذا الطلب؟")) {
+          // Find and remove the request card
+          var requestCard = document.querySelector(
+            `[data-request="${requestId}"]`
+          );
+          if (!requestCard) {
+            // If no data-request attribute, find parent card
+            var button = event.target;
+            requestCard = button.closest(".card");
+          }
+
+          if (requestCard) {
+            // Update counters: pending -1, rejected +1
+            updateCounters(-1, 0, 1);
+
+            // Add rejection animation
+            requestCard.style.background = "#f8d7da";
+            requestCard.style.border = "2px solid #dc3545";
+
+            setTimeout(function () {
+              requestCard.remove();
+            }, 1000);
+
+            alert("❌ تم رفض الطلب.");
+          }
+        }
+      }
+    </script>
   </body>
 </html>

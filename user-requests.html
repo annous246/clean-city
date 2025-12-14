@@ -38,6 +38,7 @@
               <label class="form-label">Location Description</label>
               <input
                 type="text"
+                id="locationDescription"
                 class="form-control"
                 placeholder="e.g., Main Street near Bus Stop"
                 required
@@ -46,6 +47,7 @@
             <div class="form-group">
               <label class="form-label">Detailed Address</label>
               <textarea
+                id="detailedAddress"
                 class="form-control"
                 rows="3"
                 placeholder="Provide detailed address and nearby landmarks"
@@ -55,6 +57,7 @@
             <div class="form-group">
               <label class="form-label">Problem Description</label>
               <textarea
+                id="problemDescription"
                 class="form-control"
                 rows="4"
                 placeholder="Describe the cleaning issue (garbage, debris, etc.)"
@@ -77,7 +80,7 @@
             </div>
             <div class="form-group">
               <label class="form-label">Urgency Level</label>
-              <select class="form-control" required>
+              <select id="urgencyLevel" class="form-control" required>
                 <option value="">Select urgency</option>
                 <option value="low">Low - Can wait a week</option>
                 <option value="medium">Medium - Needs attention soon</option>
@@ -187,5 +190,87 @@
     </div>
 
     <script src="js/app.js"></script>
+    <script>
+      function submitRequest() {
+        // Get form values
+        var location = document
+          .getElementById("locationDescription")
+          .value.trim();
+        var address = document.getElementById("detailedAddress").value.trim();
+        var description = document
+          .getElementById("problemDescription")
+          .value.trim();
+        var urgency = document.getElementById("urgencyLevel").value;
+
+        // Simple validation
+        if (!location) {
+          alert("الرجاء إدخال وصف الموقع!");
+          return;
+        }
+        if (!address) {
+          alert("الرجاء إدخال العنوان التفصيلي!");
+          return;
+        }
+        if (!description) {
+          alert("الرجاء وصف المشكلة!");
+          return;
+        }
+        if (!urgency) {
+          alert("الرجاء تحديد مستوى الأولوية!");
+          return;
+        }
+
+        // Get current date in Arabic
+        var now = new Date();
+        var today =
+          now.toLocaleDateString("ar-TN") +
+          "، " +
+          now.toLocaleTimeString("ar-TN", {
+            hour: "2-digit",
+            minute: "2-digit",
+          });
+
+        // Generate unique request ID
+        var requestId = "req_" + Date.now();
+
+        // Map urgency to Arabic
+        var urgencyMap = {
+          low: "منخفض",
+          medium: "متوسط",
+          high: "عالي",
+        };
+        var urgencyText = urgencyMap[urgency] || urgency;
+
+        // Create new request HTML
+        var requestHTML =
+          '\n          <div class="card event-card" data-request="' +
+          requestId +
+          '">\n            <div class="event-status status-pending">قيد المراجعة</div>\n            <h4>' +
+          location +
+          "</h4>\n            <p><strong>📍 الموقع:</strong> " +
+          address +
+          "</p>\n            <p><strong>📅 تاريخ التقديم:</strong> " +
+          today +
+          "</p>\n            <p><strong>🎯 الحالة:</strong> تحت مراجعة الإدارة</p>\n            <p><strong>🚨 الأولوية:</strong> " +
+          urgencyText +
+          "</p>\n            <p><strong>📝 الوصف:</strong> " +
+          description +
+          '</p>\n            <div class="d-flex gap-1 mt-1">\n              <button class="btn btn-info btn-sm">⏳ Waiting</button>\n            </div>\n          </div>\n        ';
+
+        // Add to My Previous Requests section
+        var myRequestsContainer = document.getElementById("myRequests");
+        if (myRequestsContainer) {
+          myRequestsContainer.insertAdjacentHTML("afterbegin", requestHTML);
+
+          // Clear the form
+          document.getElementById("requestForm").reset();
+
+          // Show success message
+          alert("✅ تم إرسال طلبك بنجاح! سيتم مراجعته من قبل الإدارة.");
+        } else {
+          alert("خطأ: لم يتم العثور على قسم الطلبات!");
+        }
+      }
+    </script>
   </body>
 </html>
