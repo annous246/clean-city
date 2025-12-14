@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>User Requests - CleanCity Admin</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="logo">🧹 CleanCity</a>
+        <ul class="nav-menu">
+          <li><a href="admin-dashboard.html" class="nav-link">Dashboard</a></li>
+          <li><a href="admin-map.html" class="nav-link">Map Management</a></li>
+          <li>
+            <a href="admin-requests.html" class="nav-link active"
+              >User Requests</a
+            >
+          </li>
+          <li><a href="#" class="nav-link">👑 Admin Panel</a></li>
+          <li><a href="index.html" class="nav-link">Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="container">
+      <!-- Filter Tabs -->
+      <div class="card mb-2">
+        <div class="d-flex gap-2">
+          <button
+            class="btn btn-warning"
+            id="pendingTab"
+            onclick="showRequests('pending')"
+          >
+            ⏳ Pending (3)
+          </button>
+          <button
+            class="btn btn-secondary"
+            id="approvedTab"
+            onclick="showRequests('approved')"
+          >
+            ✅ Approved (12)
+          </button>
+          <button
+            class="btn btn-secondary"
+            id="rejectedTab"
+            onclick="showRequests('rejected')"
+          >
+            ❌ Rejected (5)
+          </button>
+          <button
+            class="btn btn-secondary"
+            id="allTab"
+            onclick="showRequests('all')"
+          >
+            📋 All Requests (20)
+          </button>
+        </div>
+      </div>
+
+      <!-- Pending Requests -->
+      <div id="pendingRequests">
+        <h2 style="color: #f39c12; margin-bottom: 1rem">
+          ⏳ Pending Requests - Needs Your Attention
+        </h2>
+
+        <div
+          class="card"
+          style="border-left: 4px solid #f39c12; background: #fff3cd"
+        >
+          <div class="grid grid-2" style="gap: 2rem">
+            <div>
+              <h3>🗑️ كومة قمامة بالقرب من محطة الحافلات</h3>
+              <p>
+                <strong>📍 الموقع:</strong> محطة النقل بالعاصمة، شارع الحبيب
+                بورقيبة
+              </p>
+              <p><strong>👤 قدم بواسطة:</strong> سارة التونسية</p>
+              <p><strong>📧 البريد الإلكتروني:</strong> sara.tounsi@email.tn</p>
+              <p><strong>📱 الهاتف:</strong> +216-55-123-456</p>
+              <p>
+                <strong>📅 تاريخ التقديم:</strong> 12 ديسمبر 2025، 2:30 بعد
+                الظهر
+              </p>
+              <p>
+                <strong>🚨 مستوى الأولوية:</strong> عالي - يتطلب تنظيفاً عاجلاً
+              </p>
+              <p>
+                <strong>📝 الوصف:</strong> كومة كبيرة من أكياس القمامة والقمامة
+                المتناثرة حول مدخل محطة الحافلات الرئيسي. تشكل خطراً صحياً
+                وتعرقل مرور المشاة. يبدو أنها نتيجة امتلاء صناديق القمامة خلال
+                عطلة نهاية الأسبوع.
+              </p>
+            </div>
+            <div>
+              <h4>📷 Uploaded Photos</h4>
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: 1fr 1fr;
+                  gap: 10px;
+                  margin-bottom: 1rem;
+                "
+              >
+                <div
+                  style="
+                    background: #e9ecef;
+                    height: 120px;
+                    border-radius: 8px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    border: 2px dashed #6c757d;
+                  "
+                >
+                  <span>📸 Photo 1</span>
+                </div>
+                <div
+                  style="
+                    background: #e9ecef;
+                    height: 120px;
+                    border-radius: 8px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    border: 2px dashed #6c757d;
+                  "
+                >
+                  <span>📸 Photo 2</span>
+                </div>
+              </div>
+              <div class="d-flex gap-1">
+                <button
+                  class="btn btn-primary"
+                  onclick="approveRequest(1, 'Garbage Pile Near Bus Terminal', 'Downtown Bus Terminal')"
+                >
+                  ✅ Approve & Create Event
+                </button>
+                <button class="btn btn-danger" onclick="rejectRequest(1)">
+                  ❌ Reject
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="card mt-2"
+          style="border-left: 4px solid #f39c12; background: #fff3cd"
+        >
+          <div class="grid grid-2" style="gap: 2rem">
+            <div>
+              <h3>🏞️ منطقة ملعب الأطفال المتسخة</h3>
+              <p><strong>📍 الموقع:</strong> ملعب أطفال حي النصر، أريانة</p>
+              <p><strong>👤 قدم بواسطة:</strong> محمد بن سالم</p>
+              <p>
+                <strong>📧 البريد الإلكتروني:</strong> mohamed.bensalem@email.tn
+              </p>
+              <p><strong>📱 الهاتف:</strong> +216-58-987-654</p>
+              <p>
+                <strong>📅 تاريخ التقديم:</strong> 13 ديسمبر 2025، 10:15 صباحاً
+              </p>
+              <p>
+                <strong>🚨 مستوى الأولوية:</strong> متوسط - يحتاج انتباه قريب
+              </p>
+              <p>
+                <strong>📝 الوصف:</strong> منطقة ملعب الأطفال تراكمت فيها قمامة
+                كبيرة تشمل قوارير بلاستيكية وأغلفة طعام وأعقاب سجائر. الأولياء
+                قلقون بشأن سلامة ونظافة أطفالهم.
+              </p>
+            </div>
+            <div>
+              <h4>📷 Uploaded Photos</h4>
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: 1fr 1fr;
+                  gap: 10px;
+                  margin-bottom: 1rem;
+                "
+              >
+                <div
+                  style="
+                    background: #e9ecef;
+                    height: 120px;
+                    border-radius: 8px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    border: 2px dashed #6c757d;
+                  "
+                >
+                  <span>📸 Photo 1</span>
+                </div>
+                <div
+                  style="
+                    background: #e9ecef;
+                    height: 120px;
+                    border-radius: 8px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    border: 2px dashed #6c757d;
+                  "
+                >
+                  <span>📸 Photo 2</span>
+                </div>
+              </div>
+              <div class="d-flex gap-1">
+                <button
+                  class="btn btn-primary"
+                  onclick="approveRequest(2, 'Playground Cleanup', 'Riverside Community Playground')"
+                >
+                  ✅ Approve & Create Event
+                </button>
+                <button class="btn btn-danger" onclick="rejectRequest(2)">
+                  ❌ Reject
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="card mt-2"
+          style="border-left: 4px solid #f39c12; background: #fff3cd"
+        >
+          <div class="grid grid-2" style="gap: 2rem">
+            <div>
+              <h3>🏢 محيط المباني الإدارية</h3>
+              <p>
+                <strong>📍 الموقع:</strong> الحي التجاري، شارع الحرية، تونس
+                العاصمة
+              </p>
+              <p><strong>👤 قدم بواسطة:</strong> ليلى بن يوسف</p>
+              <p>
+                <strong>📧 البريد الإلكتروني:</strong> leila.benyoussef@email.tn
+              </p>
+              <p><strong>📱 الهاتف:</strong> +216-22-456-789</p>
+              <p>
+                <strong>📅 تاريخ التقديم:</strong> 13 ديسمبر 2025، 4:45 بعد
+                الظهر
+              </p>
+              <p>
+                <strong>🚨 مستوى الأولوية:</strong> منخفض - يمكن الانتظار أسبوع
+              </p>
+              <p>
+                <strong>📝 الوصف:</strong> المنطقة المحيطة بالمبنى الإداري
+                تراكمت فيها أوراق وأكواب قهوة وحاويات طعام. معظمها من حشود
+                الغداء لكن إدارة المبنى لا تحافظ على النظافة بشكل صحيح.
+              </p>
+            </div>
+            <div>
+              <h4>📷 Uploaded Photos</h4>
+              <div
+                style="
+                  display: grid;
+                  grid-template-columns: 1fr 1fr;
+                  gap: 10px;
+                  margin-bottom: 1rem;
+                "
+              >
+                <div
+                  style="
+                    background: #e9ecef;
+                    height: 120px;
+                    border-radius: 8px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    border: 2px dashed #6c757d;
+                  "
+                >
+                  <span>📸 Photo 1</span>
+                </div>
+              </div>
+              <div class="d-flex gap-1">
+                <button
+                  class="btn btn-primary"
+                  onclick="approveRequest(3, 'Office Area Cleanup', 'Business District, 5th Avenue')"
+                >
+                  ✅ Approve & Create Event
+                </button>
+                <button class="btn btn-danger" onclick="rejectRequest(3)">
+                  ❌ Reject
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Approved Requests -->
+      <div id="approvedRequests" class="d-none">
+        <h2 style="color: #2ecc40; margin-bottom: 1rem">
+          ✅ Approved Requests - Events Created
+        </h2>
+
+        <div class="grid grid-2">
+          <div
+            class="card"
+            style="border-left: 4px solid #2ecc40; background: #e8f5e8"
+          >
+            <h4>كومة قمامة بالقرب من المدرسة</h4>
+            <p><strong>تمت الموافقة:</strong> 11 ديسمبر 2025</p>
+            <p><strong>قدم بواسطة:</strong> أمينة بن علي</p>
+            <p><strong>الحدث المنشأ:</strong> 18 ديسمبر 2025، 3:00 بعد الظهر</p>
+            <p><strong>المشاركون:</strong> 7/15 مسجلون</p>
+            <div class="mt-1">
+              <button class="btn btn-info btn-sm">📅 View Event</button>
+            </div>
+          </div>
+
+          <div
+            class="card"
+            style="border-left: 4px solid #2ecc40; background: #e8f5e8"
+          >
+            <h4>Park Bench Area</h4>
+            <p><strong>Approved:</strong> Dec 9, 2025</p>
+            <p><strong>Submitted by:</strong> John Doe</p>
+            <p><strong>Event Status:</strong> Completed ✅</p>
+            <p><strong>Completion:</strong> Dec 8, 2025</p>
+            <div class="mt-1">
+              <button class="btn btn-secondary btn-sm">📊 View Results</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Rejected Requests -->
+      <div id="rejectedRequests" class="d-none">
+        <h2 style="color: #e74c3c; margin-bottom: 1rem">
+          ❌ Rejected Requests
+        </h2>
+
+        <div
+          class="card"
+          style="border-left: 4px solid #e74c3c; background: #f8d7da"
+        >
+          <h4>Private Property Complaint</h4>
+          <p><strong>Rejected:</strong> Dec 10, 2025</p>
+          <p><strong>Submitted by:</strong> Anonymous User</p>
+          <p>
+            <strong>Reason:</strong> Request was for private property - outside
+            our jurisdiction
+          </p>
+          <p>
+            <strong>Admin Note:</strong> Directed user to contact property
+            management directly
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Approval Modal -->
+    <div id="approvalModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>✅ Create Cleaning Event</h3>
+          <span class="close" onclick="closeModal()">&times;</span>
+        </div>
+        <form id="approvalForm">
+          <div class="alert alert-success">
+            <strong>Approving Request:</strong> This will create a new cleaning
+            event and notify the user.
+          </div>
+          <div class="form-group">
+            <label class="form-label">Event Title</label>
+            <input
+              type="text"
+              class="form-control"
+              id="approvalEventTitle"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Location</label>
+            <input
+              type="text"
+              class="form-control"
+              id="approvalEventLocation"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Scheduled Date & Time</label>
+            <input
+              type="datetime-local"
+              class="form-control"
+              id="approvalEventDate"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Max Participants</label>
+            <input
+              type="number"
+              class="form-control"
+              id="approvalMaxParticipants"
+              value="15"
+              min="5"
+              max="50"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Event Description</label>
+            <textarea
+              class="form-control"
+              id="approvalEventDescription"
+              rows="3"
+              required
+            ></textarea>
+          </div>
+          <div class="d-flex gap-2">
+            <button
+              type="button"
+              class="btn btn-primary"
+              onclick="confirmApproval()"
+            >
+              ✅ Approve & Create Event
+            </button>
+            <button
+              type="button"
+              class="btn btn-secondary"
+              onclick="closeModal()"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Rejection Modal -->
+    <div id="rejectionModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>❌ Reject Request</h3>
+          <span class="close" onclick="closeModal()">&times;</span>
+        </div>
+        <div class="alert alert-warning">
+          <strong>Rejecting Request:</strong> The user will be notified with
+          your reason for rejection.
+        </div>
+        <div class="form-group">
+          <label class="form-label">Reason for Rejection</label>
+          <textarea
+            class="form-control"
+            id="rejectionReason"
+            rows="4"
+            placeholder="Please provide a clear reason for rejecting this request..."
+            required
+          ></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Alternative Suggestions (Optional)</label>
+          <textarea
+            class="form-control"
+            id="rejectionSuggestion"
+            rows="2"
+            placeholder="Any alternative solutions or suggestions for the user"
+          ></textarea>
+        </div>
+        <div class="d-flex gap-2">
+          <button
+            type="button"
+            class="btn btn-danger"
+            onclick="confirmRejection()"
+          >
+            ❌ Reject Request
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary"
+            onclick="closeModal()"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

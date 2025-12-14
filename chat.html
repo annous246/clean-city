@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Chat - CleanCity</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <script
+      async
+      defer
+      src="https://maps.googleapis.com/maps/api/js?key=AIzaSyD84v9S1SiduXK7vv9kMTeqRj79AVHHP4s"
+    ></script>
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="logo">🧹 CleanCity</a>
+        <ul class="nav-menu">
+          <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+          <li><a href="user-requests.html" class="nav-link">My Requests</a></li>
+          <li><a href="#" class="nav-link active">💬 Event Chat</a></li>
+          <li>
+            <a href="#" class="nav-link" id="userProfile">👤 أحمد بن علي</a>
+          </li>
+          <li><a href="index.html" class="nav-link">Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="grid grid-2" style="grid-template-columns: 2fr 1fr">
+        <!-- Chat Section -->
+        <div class="card">
+          <div class="chat-container">
+            <div class="chat-header">
+              <h3>💬 تنظيف حديقة الحبيب بورقيبة - غرفة الدردشة</h3>
+              <p style="margin: 0; opacity: 0.9">
+                📅 غداً، 9:00 صباحاً | 👥 8 مشاركون متصلون
+              </p>
+            </div>
+            <div class="chat-messages" id="chatMessages">
+              <div class="message received">
+                <strong>Emma Wilson:</strong> Hey everyone! Looking forward to
+                tomorrow's cleanup! 🧹
+                <small style="display: block; color: #888; margin-top: 5px"
+                  >2 hours ago</small
+                >
+              </div>
+              <div class="message received">
+                <strong>David Kumar:</strong> Same here! Should I bring extra
+                garbage bags?
+                <small style="display: block; color: #888; margin-top: 5px"
+                  >2 hours ago</small
+                >
+              </div>
+              <div class="message received">
+                <strong>Admin:</strong> Great question David! We'll provide
+                bags, but extra ones are always welcome. Also bring gloves and
+                water bottles! 💧
+                <small style="display: block; color: #888; margin-top: 5px"
+                  >1 hour ago</small
+                >
+              </div>
+              <div class="message sent">
+                <strong>You:</strong> Perfect! I'll bring some extra gloves for
+                anyone who needs them 🧤
+                <small
+                  style="
+                    display: block;
+                    color: rgba(255, 255, 255, 0.7);
+                    margin-top: 5px;
+                  "
+                  >45 minutes ago</small
+                >
+              </div>
+              <div class="message received">
+                <strong>Lisa Chen:</strong> That's so thoughtful! I'm bringing a
+                first aid kit just in case
+                <small style="display: block; color: #888; margin-top: 5px"
+                  >30 minutes ago</small
+                >
+              </div>
+              <div class="message received">
+                <strong>Mike Rodriguez:</strong> What's the weather forecast?
+                Should we prepare for rain?
+                <small style="display: block; color: #888; margin-top: 5px"
+                  >15 minutes ago</small
+                >
+              </div>
+              <div class="message received">
+                <strong>Admin:</strong> Weather looks good! ☀️ Clear skies and
+                22°C. Perfect cleaning weather!
+                <small style="display: block; color: #888; margin-top: 5px"
+                  >10 minutes ago</small
+                >
+              </div>
+              <div class="message received">
+                <strong>Sarah Johnson:</strong> Awesome! Can't wait to make our
+                park beautiful again! 🌳
+                <small style="display: block; color: #888; margin-top: 5px"
+                  >5 minutes ago</small
+                >
+              </div>
+            </div>
+            <div class="chat-input">
+              <input
+                type="text"
+                class="form-control"
+                id="messageInput"
+                placeholder="Type your message here..."
+                onkeypress="handleEnterKey(event)"
+              />
+              <button class="btn btn-primary" onclick="sendMessage()">
+                Send
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Event Details & Participants -->
+        <div>
+          <!-- Event Info -->
+          <div class="card mb-2">
+            <div class="card-header">
+              <h3 class="card-title">🎯 Event Details</h3>
+            </div>
+            <div>
+              <h4>Downtown Park Cleanup</h4>
+              <p><strong>📍 Location:</strong> Central Park, Downtown</p>
+              <p><strong>📅 Date:</strong> Tomorrow, Dec 15, 2025</p>
+              <p><strong>⏰ Time:</strong> 9:00 AM - 1:00 PM</p>
+              <p><strong>👥 Participants:</strong> 8/15</p>
+              <p>
+                <strong>📝 Description:</strong> Help clean up the central park
+                after the weekend festivities. We'll focus on the main walking
+                areas and playground.
+              </p>
+              <div class="mt-2">
+                <button
+                  class="btn btn-danger"
+                  onclick="leaveEvent()"
+                  style="width: 100%"
+                >
+                  🚪 Leave Event
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Participants List -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">👥 Participants (8)</h3>
+            </div>
+            <div class="participant-list">
+              <div class="participant">
+                <div>
+                  <strong>👑 Admin</strong><br />
+                  <small>Event Organizer</small>
+                </div>
+                <span style="color: #2ecc40">●</span>
+              </div>
+              <div class="participant">
+                <div>
+                  <strong>Emma Wilson</strong><br />
+                  <small>Community Leader</small>
+                </div>
+                <span style="color: #2ecc40">●</span>
+              </div>
+              <div class="participant">
+                <div>
+                  <strong>David Kumar</strong><br />
+                  <small>Volunteer</small>
+                </div>
+                <span style="color: #2ecc40">●</span>
+              </div>
+              <div class="participant">
+                <div>
+                  <strong>You (John Doe)</strong><br />
+                  <small>Participant</small>
+                </div>
+                <span style="color: #2ecc40">●</span>
+              </div>
+              <div class="participant">
+                <div>
+                  <strong>Lisa Chen</strong><br />
+                  <small>First Aid Volunteer</small>
+                </div>
+                <span style="color: #2ecc40">●</span>
+              </div>
+              <div class="participant">
+                <div>
+                  <strong>Mike Rodriguez</strong><br />
+                  <small>Volunteer</small>
+                </div>
+                <span style="color: #f39c12">●</span>
+              </div>
+              <div class="participant">
+                <div>
+                  <strong>Sarah Johnson</strong><br />
+                  <small>Local Resident</small>
+                </div>
+                <span style="color: #2ecc40">●</span>
+              </div>
+              <div class="participant">
+                <div>
+                  <strong>Tom Wilson</strong><br />
+                  <small>Student Volunteer</small>
+                </div>
+                <span style="color: #6c757d">●</span>
+              </div>
+            </div>
+            <div class="mt-2">
+              <small style="color: #6c757d">
+                <span style="color: #2ecc40">●</span> Online &nbsp;
+                <span style="color: #f39c12">●</span> Away &nbsp;
+                <span style="color: #6c757d">●</span> Offline
+              </small>
+            </div>
+          </div>
+
+          <!-- Quick Actions -->
+          <div class="card mt-2">
+            <div class="card-header">
+              <h3 class="card-title">⚡ Quick Actions</h3>
+            </div>
+            <div class="d-flex flex-direction-column gap-1">
+              <button class="btn btn-info btn-sm" onclick="shareLocation()">
+                📍 Share Location
+              </button>
+              <button class="btn btn-warning btn-sm" onclick="requestHelp()">
+                🚨 Request Help
+              </button>
+              <button class="btn btn-secondary btn-sm" onclick="viewEventMap()">
+                🗺️ View Map
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Leave Event Confirmation -->
+    <div id="leaveEventModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>🚪 Leave Event</h3>
+          <span class="close" onclick="closeModal()">&times;</span>
+        </div>
+        <div class="alert alert-warning">
+          <strong>Are you sure?</strong> You will be removed from this event and
+          lose access to the chat room.
+        </div>
+        <div class="d-flex gap-2">
+          <button class="btn btn-danger" onclick="confirmLeave()">
+            Yes, Leave Event
+          </button>
+          <button class="btn btn-secondary" onclick="closeModal()">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

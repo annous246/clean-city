@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Requests - CleanCity</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="logo">🧹 CleanCity</a>
+        <ul class="nav-menu">
+          <li><a href="dashboard.html" class="nav-link">Dashboard</a></li>
+          <li>
+            <a href="user-requests.html" class="nav-link active">My Requests</a>
+          </li>
+          <li>
+            <a href="#" class="nav-link" id="userProfile">👤 أحمد بن علي</a>
+          </li>
+          <li><a href="index.html" class="nav-link">Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="container">
+      <div class="grid grid-2">
+        <!-- Submit New Request -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">📷 Report Dirty Area</h2>
+            <p class="card-subtitle">
+              Help us identify areas that need cleaning
+            </p>
+          </div>
+          <form id="requestForm">
+            <div class="form-group">
+              <label class="form-label">Location Description</label>
+              <input
+                type="text"
+                class="form-control"
+                placeholder="e.g., Main Street near Bus Stop"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Detailed Address</label>
+              <textarea
+                class="form-control"
+                rows="3"
+                placeholder="Provide detailed address and nearby landmarks"
+                required
+              ></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Problem Description</label>
+              <textarea
+                class="form-control"
+                rows="4"
+                placeholder="Describe the cleaning issue (garbage, debris, etc.)"
+                required
+              ></textarea>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Upload Photos (Required)</label>
+              <div class="file-upload">
+                <input
+                  type="file"
+                  id="photoUpload"
+                  accept="image/*"
+                  multiple
+                  required
+                />
+                <div class="file-upload-btn">📸 Choose Photos</div>
+              </div>
+              <div id="photoPreview" class="mt-1"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Urgency Level</label>
+              <select class="form-control" required>
+                <option value="">Select urgency</option>
+                <option value="low">Low - Can wait a week</option>
+                <option value="medium">Medium - Needs attention soon</option>
+                <option value="high">High - Urgent cleaning needed</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <button
+                type="button"
+                class="btn btn-primary"
+                style="width: 100%"
+                onclick="submitRequest()"
+              >
+                Submit Cleaning Request
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- My Previous Requests -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">📝 My Previous Requests</h2>
+            <p class="card-subtitle">
+              Track the status of your submitted requests
+            </p>
+          </div>
+          <div id="myRequests">
+            <div class="card event-card">
+              <div class="event-status status-active">موافق عليه</div>
+              <h4>كومة قمامة بالقرب من المدرسة</h4>
+              <p>
+                <strong>📍 الموقع:</strong> مدرسة الزيتونة الابتدائية، بن عروس
+              </p>
+              <p><strong>📅 تاريخ التقديم:</strong> 10 ديسمبر 2025</p>
+              <p><strong>🎯 الحالة:</strong> تم إنشاء حدث في 18 ديسمبر</p>
+              <div class="d-flex gap-1 mt-1">
+                <button
+                  class="btn btn-info btn-sm"
+                  onclick="viewEventDetails(1)"
+                >
+                  View Event
+                </button>
+              </div>
+            </div>
+
+            <div class="card event-card">
+              <div class="event-status status-pending">قيد المراجعة</div>
+              <h4>قمامة في محطة الحافلات</h4>
+              <p><strong>📍 الموقع:</strong> محطة النقل بالعاصمة، تونس</p>
+              <p><strong>📅 تاريخ التقديم:</strong> 12 ديسمبر 2025</p>
+              <p><strong>🎯 الحالة:</strong> تحت مراجعة الإدارة</p>
+              <div class="d-flex gap-1 mt-1">
+                <button class="btn btn-secondary btn-sm">⏳ Waiting</button>
+              </div>
+            </div>
+
+            <div class="card event-card">
+              <div class="event-status status-completed">مكتمل</div>
+              <h4>تنظيف منطقة مقاعد الحديقة</h4>
+              <p><strong>📍 الموقع:</strong> حديقة الورود، المنزه</p>
+              <p><strong>📅 تاريخ التقديم:</strong> 5 ديسمبر 2025</p>
+              <p><strong>🎯 الحالة:</strong> تم التنظيف في 8 ديسمبر</p>
+              <div class="d-flex gap-1 mt-1">
+                <button class="btn btn-secondary btn-sm">✅ Done</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Request Stats -->
+      <div class="grid grid-3 mt-2">
+        <div class="card stat-card">
+          <span class="stat-number">7</span>
+          <span class="stat-label">إجمالي الطلبات</span>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-number">5</span>
+          <span class="stat-label">موافق عليها</span>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-number">1</span>
+          <span class="stat-label">Pending</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3>🎉 Request Submitted!</h3>
+          <span class="close" onclick="closeModal()">&times;</span>
+        </div>
+        <div class="alert alert-success">
+          <strong>Thank you!</strong> Your cleaning request has been submitted
+          successfully. Our admin team will review it within 24 hours and create
+          a cleaning event if approved.
+        </div>
+        <div class="mt-2">
+          <button class="btn btn-primary" onclick="closeModal()">
+            Continue
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>

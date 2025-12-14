@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Dashboard - CleanCity</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="index.html" class="logo">🧹 CleanCity</a>
+        <ul class="nav-menu">
+          <li>
+            <a href="admin-dashboard.html" class="nav-link active">Dashboard</a>
+          </li>
+          <li><a href="admin-map.html" class="nav-link">Map Management</a></li>
+          <li>
+            <a href="admin-requests.html" class="nav-link">User Requests</a>
+          </li>
+          <li><a href="#" class="nav-link">👑 Admin Panel</a></li>
+          <li><a href="index.html" class="nav-link">Logout</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <div class="container">
+      <!-- Main Stats Cards -->
+      <div class="grid grid-4">
+        <div class="card stat-card">
+          <span class="stat-number">47</span>
+          <span class="stat-label">Active Events</span>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-number">324</span>
+          <span class="stat-label">Total Participants</span>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-number">1,247</span>
+          <span class="stat-label">Kg Waste Collected</span>
+        </div>
+        <div class="card stat-card">
+          <span class="stat-number">89</span>
+          <span class="stat-label">Completed Events</span>
+        </div>
+      </div>
+
+      <div class="grid grid-2 mt-2">
+        <!-- Recent Activity -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">📊 Recent Activity</h2>
+            <p class="card-subtitle">
+              Latest events and participant activities
+            </p>
+          </div>
+          <div id="recentActivity">
+            <div
+              class="d-flex justify-between align-center mb-1"
+              style="
+                padding: 0.75rem;
+                background: #f8f9fa;
+                border-radius: 8px;
+                margin-bottom: 0.5rem;
+              "
+            >
+              <div>
+                <strong>حملة تنظيف شاطئ سيدي بوسعيد</strong><br />
+                <small>12 new participants joined</small>
+              </div>
+              <span class="event-status status-active">Active</span>
+            </div>
+
+            <div
+              class="d-flex justify-between align-center mb-1"
+              style="
+                padding: 0.75rem;
+                background: #f8f9fa;
+                border-radius: 8px;
+                margin-bottom: 0.5rem;
+              "
+            >
+              <div>
+                <strong>تنظيف حديقة الحبيب بورقيبة</strong><br />
+                <small>Event completed - 45kg collected</small>
+              </div>
+              <span class="event-status status-completed">Completed</span>
+            </div>
+
+            <div
+              class="d-flex justify-between align-center mb-1"
+              style="
+                padding: 0.75rem;
+                background: #f8f9fa;
+                border-radius: 8px;
+                margin-bottom: 0.5rem;
+              "
+            >
+              <div>
+                <strong>طلب مستخدم جديد</strong><br />
+                <small>منطقة مدرسة ابن خلدون تحتاج تنظيف</small>
+              </div>
+              <span class="event-status status-pending">Review</span>
+            </div>
+
+            <div
+              class="d-flex justify-between align-center mb-1"
+              style="
+                padding: 0.75rem;
+                background: #f8f9fa;
+                border-radius: 8px;
+                margin-bottom: 0.5rem;
+              "
+            >
+              <div>
+                <strong>حملة تنظيف نهر مجردة</strong><br />
+                <small>8/15 مشارك مسجل</small>
+              </div>
+              <span class="event-status status-active">Active</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pending Requests -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">⏳ Pending Requests</h2>
+            <p class="card-subtitle">
+              User submitted cleaning requests awaiting approval
+            </p>
+          </div>
+          <div id="pendingRequests">
+            <div
+              class="card"
+              style="
+                margin-bottom: 1rem;
+                padding: 1rem;
+                background: #fff3cd;
+                border-left: 4px solid #f39c12;
+              "
+            >
+              <h4>نفايات بمحطة النقل العام</h4>
+              <p><strong>قدم بواسطة:</strong> سارة الخضراوي</p>
+              <p><strong>الموقع:</strong> محطة النقل بوسط تونس العاصمة</p>
+              <p><strong>التاريخ:</strong> 12 ديسمبر 2025</p>
+              <div class="d-flex gap-1 mt-1">
+                <button
+                  class="btn btn-primary btn-sm"
+                  onclick="approveRequest(1)"
+                >
+                  ✅ Approve
+                </button>
+                <button
+                  class="btn btn-danger btn-sm"
+                  onclick="rejectRequest(1)"
+                >
+                  ❌ Reject
+                </button>
+                <button
+                  class="btn btn-info btn-sm"
+                  onclick="viewRequestDetails(1)"
+                >
+                  👁️ View
+                </button>
+              </div>
+            </div>
+
+            <div
+              class="card"
+              style="
+                margin-bottom: 1rem;
+                padding: 1rem;
+                background: #fff3cd;
+                border-left: 4px solid #f39c12;
+              "
+            >
+              <h4>ملعب أطفال متسخ</h4>
+              <p><strong>قدم بواسطة:</strong> محمد بن سالم</p>
+              <p><strong>الموقع:</strong> ملعب الأطفال بحي النصر، أريانة</p>
+              <p><strong>التاريخ:</strong> 13 ديسمبر 2025</p>
+              <div class="d-flex gap-1 mt-1">
+                <button
+                  class="btn btn-primary btn-sm"
+                  onclick="approveRequest(2)"
+                >
+                  ✅ Approve
+                </button>
+                <button
+                  class="btn btn-danger btn-sm"
+                  onclick="rejectRequest(2)"
+                >
+                  ❌ Reject
+                </button>
+                <button
+                  class="btn btn-info btn-sm"
+                  onclick="viewRequestDetails(2)"
+                >
+                  👁️ View
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Analytics Charts (Fake Visual Data) -->
+      <div class="grid grid-2 mt-2">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">📈 Monthly Statistics</h2>
+            <p class="card-subtitle">Events and participation trends</p>
+          </div>
+          <div
+            style="
+              height: 250px;
+              background: linear-gradient(45deg, #e8f5e8, #a8e6a3);
+              border-radius: 8px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              position: relative;
+            "
+          >
+            <div style="text-align: center">
+              <h3 style="color: #1b8b2b">📊 Chart Visualization</h3>
+              <p>Events: 47 | Participants: 324 | Growth: +23%</p>
+            </div>
+            <!-- Fake chart bars -->
+            <div
+              style="
+                position: absolute;
+                bottom: 20px;
+                left: 20px;
+                right: 20px;
+                height: 60px;
+                display: flex;
+                align-items: end;
+                gap: 10px;
+              "
+            >
+              <div
+                style="
+                  background: #2ecc40;
+                  height: 80%;
+                  width: 20px;
+                  border-radius: 4px;
+                "
+              ></div>
+              <div
+                style="
+                  background: #2ecc40;
+                  height: 60%;
+                  width: 20px;
+                  border-radius: 4px;
+                "
+              ></div>
+              <div
+                style="
+                  background: #2ecc40;
+                  height: 90%;
+                  width: 20px;
+                  border-radius: 4px;
+                "
+              ></div>
+              <div
+                style="
+                  background: #2ecc40;
+                  height: 100%;
+                  width: 20px;
+                  border-radius: 4px;
+                "
+              ></div>
+              <div
+                style="
+                  background: #2ecc40;
+                  height: 75%;
+                  width: 20px;
+                  border-radius: 4px;
+                "
+              ></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">🏆 Top Participants</h2>
+            <p class="card-subtitle">Most active community members</p>
+          </div>
+          <div>
+            <div
+              class="d-flex justify-between align-center mb-1"
+              style="
+                padding: 0.75rem;
+                background: #f8f9fa;
+                border-radius: 8px;
+                margin-bottom: 0.5rem;
+              "
+            >
+              <div>
+                <strong>🥇 أمينة التونسي</strong><br />
+                <small>15 حدث شاركت فيه</small>
+              </div>
+              <span style="color: #2ecc40; font-weight: bold">87 hrs</span>
+            </div>
+
+            <div
+              class="d-flex justify-between align-center mb-1"
+              style="
+                padding: 0.75rem;
+                background: #f8f9fa;
+                border-radius: 8px;
+                margin-bottom: 0.5rem;
+              "
+            >
+              <div>
+                <strong>🥈 محمد بن علي</strong><br />
+                <small>12 حدث شارك فيه</small>
+              </div>
+              <span style="color: #2ecc40; font-weight: bold">72 hrs</span>
+            </div>
+
+            <div
+              class="d-flex justify-between align-center mb-1"
+              style="
+                padding: 0.75rem;
+                background: #f8f9fa;
+                border-radius: 8px;
+                margin-bottom: 0.5rem;
+              "
+            >
+              <div>
+                <strong>🥉 فاطمة الزهراوي</strong><br />
+                <small>11 حدث شاركت فيه</small>
+              </div>
+              <span style="color: #2ecc40; font-weight: bold">65 hrs</span>
+            </div>
+
+            <div
+              class="d-flex justify-between align-center mb-1"
+              style="
+                padding: 0.75rem;
+                background: #f8f9fa;
+                border-radius: 8px;
+                margin-bottom: 0.5rem;
+              "
+            >
+              <div>
+                <strong>4️⃣ John Doe</strong><br />
+                <small>9 events participated</small>
+              </div>
+              <span style="color: #2ecc40; font-weight: bold">58 hrs</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Event History -->
+      <div class="card mt-2">
+        <div class="card-header">
+          <h2 class="card-title">🗂️ Recent Completed Events</h2>
+          <p class="card-subtitle">History of successful cleaning events</p>
+        </div>
+        <div class="grid grid-3">
+          <div
+            class="card"
+            style="background: #e8f5e8; border-left: 4px solid #2ecc40"
+          >
+            <h4>Central Park Cleanup</h4>
+            <p><strong>Completed:</strong> Dec 10, 2025</p>
+            <p><strong>Participants:</strong> 18 volunteers</p>
+            <p><strong>Collected:</strong> 67 kg waste</p>
+            <p><strong>Duration:</strong> 4 hours</p>
+          </div>
+
+          <div
+            class="card"
+            style="background: #e8f5e8; border-left: 4px solid #2ecc40"
+          >
+            <h4>Beach Morning Cleanup</h4>
+            <p><strong>Completed:</strong> Dec 8, 2025</p>
+            <p><strong>Participants:</strong> 25 volunteers</p>
+            <p><strong>Collected:</strong> 89 kg waste</p>
+            <p><strong>Duration:</strong> 3 hours</p>
+          </div>
+
+          <div
+            class="card"
+            style="background: #e8f5e8; border-left: 4px solid #2ecc40"
+          >
+            <h4>School Area Cleanup</h4>
+            <p><strong>Completed:</strong> Dec 6, 2025</p>
+            <p><strong>Participants:</strong> 14 volunteers</p>
+            <p><strong>Collected:</strong> 34 kg waste</p>
+            <p><strong>Duration:</strong> 2.5 hours</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
